@@ -1422,6 +1422,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     setTimeout(function () { var f = document.getElementById("iName"); if (f) f.focus({ preventScroll: true }); }, 800);
   });
 
+  // Phones: a tap on the download heading block ("Where should we send
+  // it?", the intro and the list) starts the form. Visitors were tapping
+  // it as if it were a link; now that tap puts the cursor in Name and
+  // brings up the keyboard. Focus has to happen inside the tap itself
+  // or iOS won't open the keyboard. Skipped once the form has been sent.
+  var pitch = document.querySelector(".gate .pitch");
+  var nameField = document.getElementById("iName");
+  if (pitch && nameField) pitch.addEventListener("click", function () {
+    if (!window.matchMedia("(max-width:900px)").matches) return;
+    if (!nameField.offsetParent) return;   // form swapped for the thank-you
+    nameField.focus();
+  });
+
   // Send social clicks to GTM
   document.querySelectorAll(".foot-social a").forEach(function (a) {
     a.addEventListener("click", function () {

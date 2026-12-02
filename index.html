@@ -904,7 +904,13 @@
     .row-btn{ grid-template-columns:38px 1fr 22px; }
     .row-dim{ display:none; }
     .row-body p{ padding-left:calc(38px + var(--s3)); }
-    .gate .form{ margin-top:var(--s6); }
+    /* Phones: pull the form up under its heading. With wide gaps the
+       heading, intro and list filled the screen with text that read as
+       tappable, and visitors tapped it instead of the fields below. */
+    .gate .pitch h2{ margin-bottom:var(--s3); }
+    .gate .pitch ul{ margin-top:var(--s4); }
+    .gate .pitch li{ padding:10px 0; }
+    .gate .form{ margin-top:var(--s4); }   /* plus the grid gap: 40px */
     .plumb{ display:none; }
     /* The venue's name is signed across the top of this photograph, and
        on a portrait screen cover-fit shows the whole height of it. Render
